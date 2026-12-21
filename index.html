@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080d17" />
+    <meta
+      name="description"
+      content="Explore the work of William DuBois, computer science student and software developer, through an interactive 3D neural network."
+    />
+    <title>William DuBois | Neural Portfolio</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- Site navigation -->
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="William DuBois home"
+        ><span class="brand-logo"
+          ><svg width="27" height="27" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+            <path
+              d="M6 15L14 5L24 10L23 23L11 25L6 15L24 10M14 5L11 25M23 23L6 15"
+              stroke="currentColor"
+              stroke-width="1.2"
+            />
+            <g fill="currentColor">
+              <circle cx="6" cy="15" r="2.1" />
+              <circle cx="14" cy="5" r="2.1" />
+              <circle cx="24" cy="10" r="2.1" />
+              <circle cx="23" cy="23" r="2.1" />
+              <circle cx="11" cy="25" r="2.1" />
+            </g></svg
+        ></span>
+      </a>
+      <nav aria-label="Portfolio navigation">
+        <a href="#home">Network</a><a href="#projects">Projects</a><a href="#about">About</a
+        ><a href="#resume">Experience</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="top-github" href="https://github.com/botcheez" target="_blank" rel="noopener"
+        >GitHub
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M8 19c-4 1-4-2-6-2m12 5v-4c0-1 .1-1.6-.5-2.2 4-.4 7-2 7-6a5 5 0 0 0-1.4-3.6c.2-.9.1-2.1-.4-3.2 0 0-1.2-.4-4 1.4a13 13 0 0 0-7 0C5 2.6 3.8 3 3.8 3c-.5 1.1-.6 2.3-.4 3.2A5 5 0 0 0 2 9.8c0 4 3 5.6 7 6-.6.6-.6 1.1-.6 2.2v4"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          /></svg
+      ></a>
+    </header>
+    <main id="home">
+      <!-- Introduction and interactive neural network -->
+      <section class="hero" aria-label="Interactive portfolio introduction">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            University of Maryland Baltimore County <br />
+            Computer Science Major
+          </p>
+          <h1>William<br />DuBois</h1>
+          <!-- <p class="hero-subtitle">
+            Software engineer.<br />Systems thinker. <span>Builder.</span>
+          </p> -->
+          <!-- <p class="hero-description">
+            I’m a computer science student at UMBC interested in mobile engineering, full-stack
+            systems, and building software that solves real problems. Explore the network to see my
+            work.
+          </p> -->
+          <div class="hero-actions">
+            <a class="primary" href="#projects">Explore projects</a
+            ><a class="secondary" href="#about">About Me</a>
+          </div>
+          <div class="hero-meta">
+            <span>Based in Maryland</span><span class="divider"></span
+            ><span>B.S. CS · Expected 2027</span>
+          </div>
+        </div>
+        <div class="network-wrap">
+          <div class="network-top">
+            <div class="network-tag"><span class="mini-dot"></span> NEURAL MAP</div>
+            <span class="network-note">Interactive portfolio</span>
+          </div>
+          <div class="network-stage" id="network-stage">
+            <div id="network" aria-hidden="true"></div>
+            <div id="node-labels" aria-label="Explore project categories"></div>
+            <div id="fallback" hidden>
+              <p>Interactive 3D is unavailable on this device.</p>
+              <a href="#projects">Browse the projects below</a>
+            </div>
+          </div>
+          <div class="network-controls">
+            <div class="control-hint">
+              <span class="mouse-icon"></span
+              ><span
+                >Drag to rotate · Scroll to zoom<br /><small
+                  >Select a category to explore</small
+                ></span
+              >
+            </div>
+            <div class="control-actions">
+              <button id="rotate" type="button" aria-pressed="true">Pause</button
+              ><button id="reset" type="button">Reset view</button>
+            </div>
+          </div>
+          <div class="graph-legend">
+            <span><i style="--legend: #78d4ff"></i>Systems</span
+            ><span><i style="--legend: #ad9bff"></i>Applications</span
+            ><span><i style="--legend: #6af4cf"></i>AI & research</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured project grid -->
+      <section id="projects" class="section projects">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">PROJECTS</p>
+            <h2>Inside the Mind</h2>
+          </div>
+          <!-- <p>
+            Personal applications and coursework spanning mobile development, systems programming,
+            graphics, and artificial intelligence.
+          </p> -->
+        </div>
+        <!-- Categories remain accessible even when WebGL is unavailable. -->
+        <div
+          class="category-shortcuts"
+          id="category-shortcuts"
+          aria-label="Browse project categories"
+        ></div>
+        <div class="project-grid" id="project-grid"></div>
+      </section>
+
+      <!-- About me and technical skills -->
+      <section id="about" class="section about">
+        <div class="about-copy">
+          <p class="eyebrow">ABOUT ME</p>
+          <h2>About me</h2>
+          <p>
+            I'm a Computer Science student at the University of Maryland, Baltimore County (UMBC),
+            graduating in May 2027. My technical interests include mobile application development,
+            full-stack software engineering, artificial intelligence, and computer graphics. Through
+            projects like Commuti and Divi, I've gained experience building cross-platform
+            applications, designing backend systems, and developing solutions to real-world
+            problems. I'm currently seeking entry-level software engineering opportunities,
+            particularly in mobile and full-stack development, where I can contribute to building
+            reliable, scalable, and user-focused software.
+          </p>
+          <a class="secondary" href="#resume">See education & experience</a>
+        </div>
+        <div class="skills">
+          <h3>Technical toolkit</h3>
+          <div class="skill-group">
+            <span>LANGUAGES</span>
+            <p>C++ · C · C# · Java · Python · JavaScript · TypeScript · Dart · SQL</p>
+          </div>
+          <div class="skill-group">
+            <span>APPLICATIONS</span>
+            <p>React Native · Expo · React · Vite · Flutter · Node.js · Express</p>
+          </div>
+          <div class="skill-group">
+            <span>DATA & SYSTEMS</span>
+            <p>Linux · PostgreSQL · PostGIS · MongoDB · Prisma · Git · REST APIs</p>
+          </div>
+          <div class="skill-group">
+            <span>AI & GRAPHICS</span>
+            <p>Three.js · scikit-learn · NumPy · Search algorithms · Computer graphics</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Resume: education and professional experience -->
+      <section id="resume" class="section experience">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">RESUME</p>
+            <h2>Education & Experience</h2>
+          </div>
+        </div>
+        <div class="resume-grid">
+          <div class="resume-column">
+            <h3>Education</h3>
+            <article class="timeline">
+              <p class="date">Expected May 2027</p>
+              <h4>University of Maryland, Baltimore County</h4>
+              <p>B.S. in Computer Science</p>
+              <p class="detail">
+                Relevant coursework: Operating Systems, Software Engineering, Artificial
+                Intelligence, Computer Graphics, Data Structures & Algorithms, Computer Networks.
+              </p>
+            </article>
+            <article class="timeline">
+              <p class="date">May 2025</p>
+              <h4>Community College of Baltimore County</h4>
+              <p>A.S. in Computer Science</p>
+            </article>
+          </div>
+          <div class="resume-column">
+            <h3>Professional experience</h3>
+
+            <article class="timeline">
+              <p class="date">August 2026 – December 2026</p>
+              <h4>UMBC — Retriever Essentials</h4>
+              <p>Full-Stack Software Developer | Stakeholder-Sponsored Academic Project</p>
+
+              <p class="detail">
+                Collaborated with university stakeholders to develop a basic-needs impact dashboard.
+                Implemented dataset ingestion, customizable data visualizations, organization
+                management, and role-based access controls. Translated stakeholder requirements into
+                functional software through Agile development, testing, and iterative feedback.
+              </p>
+            </article>
+
+            <article class="timeline">
+              <p class="date">May 2024 – August 2024</p>
+              <h4>Slyte</h4>
+              <p>Backend Engineer Intern</p>
+              <p class="detail">
+                Developed and tested Python backend features, debugged existing logic, and
+                contributed test cases to improve reliability.
+              </p>
+            </article>
+            <article class="timeline">
+              <p class="date">May 2022 – August 2023</p>
+              <h4>The Photo Takeover</h4>
+              <p>Full Stack Developer Intern</p>
+              <p class="detail">
+                Built responsive web interfaces, integrated MySQL and backend logic, and implemented
+                authentication and session management.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Professional contact information -->
+      <section id="contact" class="section contact">
+        <div>
+          <p class="eyebrow">CONNECT</p>
+          <h2>Let’s build something</h2>
+          <p>
+            Software Engineering · Mobile development · AI · Fullstack Development · Game
+            Development
+          </p>
+        </div>
+        <div class="contact-links" id="contact-links">
+          <a class="secondary" href="https://github.com/botcheez" target="_blank" rel="noopener"
+            >GitHub</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>William DuBois · Portfolio</span><span>Built with Three.js and JavaScript.</span
+      ><a href="#home">Back to top</a>
+    </footer>
+
+    <!-- Reusable dialog: category list or individual project details -->
+    <dialog id="project-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-inner">
+        <div class="dialog-top">
+          <span class="eyebrow" id="dialog-category"></span
+          ><button class="close" aria-label="Close portfolio details" type="button">×</button>
+        </div>
+        <button id="dialog-back" class="secondary dialog-back" type="button" hidden>
+          Back to category
+        </button>
+        <h2 id="dialog-title" tabindex="-1"></h2>
+        <p id="dialog-description"></p>
+
+        <!-- Category view: related projects and direct repository/demo links. -->
+        <div id="category-view" hidden>
+          <div class="category-project-list" id="category-project-list"></div>
+        </div>
+
+        <!-- Project view: the original detailed project information. -->
+        <div id="project-view" hidden>
+          <div id="dialog-tags" class="tags"></div>
+          <p class="project-role" id="dialog-role"></p>
+          <h3>What I worked on</h3>
+          <ul id="dialog-highlights"></ul>
+          <div id="dialog-design"></div>
+          <div id="dialog-media"></div>
+          <div id="dialog-actions"></div>
+        </div>
+      </div>
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

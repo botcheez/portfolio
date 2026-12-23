@@ -67,9 +67,7 @@
           <div class="hero-actions">
             <a class="primary" href="#projects">Explore projects</a
             ><a class="secondary" href="#about">About Me</a>
-            <a class="secondary" href="%BASE_URL%resume.pdf" download>
-              Download Resume
-            </a>
+            <a class="secondary" href="#resume-pdf">View Resume</a>
           </div>
           <div class="hero-meta">
             <span>Based in Maryland</span><span class="divider"></span
@@ -116,7 +114,7 @@
         <div class="section-heading">
           <div>
             <p class="eyebrow">PROJECTS</p>
-            <h2>Inside the Mind</h2>
+            <h2>Selected Projects</h2>
           </div>
           <!-- <p>
             Personal applications and coursework spanning mobile development, systems programming,
@@ -148,16 +146,7 @@
             reliable, scalable, and user-focused software.
           </p>
           <a class="secondary" href="#resume">See education & experience</a>
-          <a class="secondary"
-            href="%BASE_URL%resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer">
-              View Resume
-          </a>
-
-          <a class="secondary" href="%BASE_URL%resume.pdf" download>
-              Download Resume
-          </a>
+          <a class="secondary" href="#resume-pdf">View Resume</a>
         </div>
         <div class="skills">
           <h3>Technical toolkit</h3>
@@ -242,6 +231,23 @@
             </article>
           </div>
         </div>
+        <!-- Embedded PDF resume. The source is assigned after checking the file exists. -->
+        <section id="resume-pdf" class="resume-preview" aria-labelledby="resume-pdf-title">
+          <div class="resume-preview-header">
+            <h3 id="resume-pdf-title">Résumé</h3>
+            <div id="resume-pdf-actions" class="resume-preview-actions" hidden>
+              <a class="secondary" href="%BASE_URL%resume.pdf" target="_blank" rel="noopener noreferrer">
+                Open PDF
+              </a>
+              <a class="primary" href="%BASE_URL%resume.pdf" download="William_DuBois_Resume.pdf">
+                Download PDF
+              </a>
+            </div>
+          </div>
+          <p id="resume-pdf-status" role="status">Loading résumé…</p>
+          <iframe id="resume-pdf-frame" title="William DuBois résumé PDF" loading="lazy" hidden></iframe>
+          <noscript><p><a href="%BASE_URL%resume.pdf" target="_blank" rel="noopener noreferrer">Open résumé PDF</a></p></noscript>
+        </section>
       </section>
 
       <!-- Professional contact information -->
@@ -255,6 +261,9 @@
           </p>
         </div>
         <div class="contact-links" id="contact-links">
+          <a class="secondary" href="https://www.linkedin.com/in/williamdubois-iii/" target="_blank" rel="noopener"
+            >LinkedIn</a
+          >
           <a class="secondary" href="https://github.com/botcheez" target="_blank" rel="noopener"
             >GitHub</a
           >
@@ -288,14 +297,15 @@
         <div id="project-view" hidden>
           <div id="dialog-tags" class="tags"></div>
           <p class="project-role" id="dialog-role"></p>
+          <div id="dialog-actions"></div>
           <h3>What I worked on</h3>
           <ul id="dialog-highlights"></ul>
           <div id="dialog-design"></div>
           <div id="dialog-media"></div>
-          <div id="dialog-actions"></div>
         </div>
       </div>
     </dialog>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
+

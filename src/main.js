@@ -1,6 +1,30 @@
 import * as THREE from 'three';
 import { projects, categories, profile } from './data.js';
 
+// Use Vite's configured base so the deployed GitHub Pages site can find public assets.
+const resumeUrl = new URL(`${import.meta.env.BASE_URL}resume.pdf`, window.location.origin);
+const resumeFrame = document.querySelector('#resume-pdf-frame');
+const resumeActions = document.querySelector('#resume-pdf-actions');
+const resumeStatus = document.querySelector('#resume-pdf-status');
+
+// Check that the PDF is actually present instead of embedding a 404 or HTML page.
+async function loadResume() {
+  try {
+    const response = await fetch(resumeUrl, { method: 'HEAD' });
+    const contentType = response.headers.get('content-type') || '';
+    if (!response.ok || !contentType.toLowerCase().includes('application/pdf')) {
+      throw new Error('Resume PDF is missing');
+    }
+    resumeFrame.src = `${resumeUrl.href}#view=FitH`;
+    resumeFrame.hidden = false;
+    resumeActions.hidden = false;
+    resumeStatus.hidden = true;
+  } catch {
+    resumeStatus.textContent = 'The résumé PDF is not available at the moment.';
+  }
+}
+loadResume();
+
 // Portfolio interface: contact links
 const grid = document.querySelector('#project-grid');
 // Keep unconfirmed public contact information out of the rendered page.
@@ -34,9 +58,9 @@ let activeCategory = null;
 let lastProjectButton = null;
 
 // Open external links only when a real URL has been provided.
-function createProjectLink(label, href) {
+function createProjectLink(label, href, variant = 'secondary') {
   const link = document.createElement('a');
-  link.className = 'secondary';
+  link.className = variant;
   link.href = href;
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
@@ -112,7 +136,7 @@ function showCategory(category, source) {
     actions.appendChild(details);
 
     if (project.url) actions.appendChild(createProjectLink('GitHub', project.url));
-    if (project.demo) actions.appendChild(createProjectLink('Demo', project.demo));
+    if (project.demo) actions.appendChild(createProjectLink('Watch demo', project.demo));
 
     card.append(title, role, summary, technologies, actions);
     categoryList.appendChild(card);
@@ -137,11 +161,7 @@ function tags(items) {
   return items.map((tag) => '<span class="tag">' + tag + '</span>').join('');
 }
 // The projects section still has individual keyboard-accessible cards.
-for (const project of [...projects].sort(
-  (a, b) =>
-    Number(b.category.includes('Personal project')) -
-    Number(a.category.includes('Personal project'))
-)) {
+for (const project of projects) {
   const card = document.createElement('button');
   card.className = 'project-card';
   card.style.setProperty('--project-color', project.color);
@@ -192,7 +212,7 @@ function showProject(project, source, fromCategory = false) {
     }
     design.append(heading, flow);
   }
-  // Real project screenshots or demo links can be entered into data.js without changing layout.
+  // Real project screenshots can be entered into data.js without changing layout.
   const media = document.querySelector('#dialog-media');
   media.replaceChildren();
   if (project.screenshot) {
@@ -204,15 +224,6 @@ function showProject(project, source, fromCategory = false) {
     image.className = 'project-screenshot';
     media.append(heading, image);
   }
-  if (project.demo) {
-    const demo = document.createElement('a');
-    demo.href = project.demo;
-    demo.target = '_blank';
-    demo.rel = 'noopener';
-    demo.className = 'secondary';
-    demo.textContent = 'Watch project demo';
-    media.appendChild(demo);
-  }
   document.querySelector('#dialog-tags').innerHTML = tags(project.tags);
   document.querySelector('#dialog-highlights').replaceChildren(
     ...project.highlights.map((text) => {
@@ -223,15 +234,15 @@ function showProject(project, source, fromCategory = false) {
   );
   const actions = document.querySelector('#dialog-actions');
   actions.replaceChildren();
-  if (project.url) {
-    const link = document.createElement('a');
-    link.href = project.url;
-    link.target = '_blank';
-    link.rel = 'noopener';
-    link.className = 'secondary';
-    link.textContent = 'View project on GitHub';
-    actions.appendChild(link);
+  // The demo is the main action, visible immediately beneath the project role.
+  // Leave demo blank in data.js until a real video is available.
+  if (project.demo) {
+    actions.appendChild(createProjectLink('▶ Watch demo', project.demo, 'primary'));
   }
+  if (project.url) {
+    actions.appendChild(createProjectLink('View on GitHub', project.url));
+  }
+  actions.hidden = !actions.childElementCount;
   openDialog();
 }
 dialog.querySelector('.close').addEventListener('click', () => dialog.close());
@@ -585,3 +596,4 @@ function initializeNetwork() {
   }
   requestAnimationFrame(tick);
 }
+

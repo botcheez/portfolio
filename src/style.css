@@ -628,7 +628,11 @@ dialog::backdrop {
   margin-top: 20px;
 }
 .dialog-inner #dialog-actions {
-  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0 24px;
 }
 
 /* Responsive layouts */
@@ -787,6 +791,45 @@ dialog::backdrop {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 24px;
+}
+
+/* Inline resume reader, with an open/download fallback for all browsers. */
+.resume-preview {
+  margin-top: 30px;
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  scroll-margin-top: 96px;
+}
+.resume-preview-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.resume-preview-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+.resume-preview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+#resume-pdf-status {
+  color: var(--muted);
+  margin: 0;
+}
+#resume-pdf-frame {
+  display: block;
+  width: 100%;
+  height: clamp(420px, 78vh, 1000px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
 }
 .resume-column {
   border: 1px solid #25344a;
@@ -1011,3 +1054,4 @@ dialog.category-dialog {
     flex: 1;
   }
 }
+
